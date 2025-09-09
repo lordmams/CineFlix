@@ -1,0 +1,136 @@
+.movie-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
+  height: 100%;
+  border: 1px solid transparent;
+}
+
+.movie-card:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--netflix-red);
+  z-index: 10;
+}
+
+.movie-card-link {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.movie-poster-container {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.movie-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.movie-card:hover .movie-poster {
+  transform: scale(1.05);
+}
+
+.favorite-btn {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  background: rgba(0, 0, 0, 0.8);
+  border: 2px solid var(--netflix-red);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: var(--transition);
+  z-index: 10;
+  color: white;
+}
+
+.favorite-btn:hover {
+  background: var(--netflix-red);
+  transform: scale(1.1);
+}
+
+.favorite-btn.favorite {
+  background: var(--netflix-red);
+  border-color: var(--netflix-red-hover);
+}
+
+.movie-info {
+  padding: var(--spacing-lg);
+}
+
+.movie-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+  color: var(--text-primary);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.movie-year {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.movie-type {
+  color: var(--netflix-red);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .movie-poster-container {
+    height: 250px;
+  }
+  
+  .movie-info {
+    padding: var(--spacing-md);
+  }
+  
+  .movie-title {
+    font-size: 1rem;
+  }
+  
+  .favorite-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .movie-poster-container {
+    height: 200px;
+  }
+  
+  .movie-info {
+    padding: var(--spacing-sm);
+  }
+  
+  .movie-title {
+    font-size: 0.95rem;
+  }
+} 

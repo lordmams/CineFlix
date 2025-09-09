@@ -1,0 +1,294 @@
+.movie-details {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.movie-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xl);
+  gap: var(--spacing-md);
+}
+
+.back-btn {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.back-btn:hover {
+  background: var(--netflix-red);
+  border-color: var(--netflix-red);
+  color: white;
+  transform: scale(1.05);
+}
+
+.favorite-btn-large {
+  background: var(--netflix-red);
+  color: white;
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  box-shadow: var(--shadow-card);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.favorite-btn-large:hover {
+  background: var(--netflix-red-hover);
+  transform: scale(1.05);
+}
+
+.favorite-btn-large.favorite {
+  background: var(--netflix-red-dark);
+}
+
+.movie-details-content {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--spacing-xxl);
+  margin-bottom: var(--spacing-xxl);
+}
+
+.movie-poster-section {
+  position: sticky;
+  top: var(--spacing-xl);
+  height: fit-content;
+}
+
+.movie-poster-large {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hover);
+}
+
+.movie-info-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.movie-title-large {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-bottom: var(--spacing-sm);
+}
+
+.movie-meta {
+  display: flex;
+  gap: var(--spacing-lg);
+  flex-wrap: wrap;
+  margin-bottom: var(--spacing-md);
+}
+
+.movie-meta span {
+  background: var(--bg-secondary);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.movie-rating {
+  display: flex;
+  gap: var(--spacing-lg);
+  flex-wrap: wrap;
+}
+
+.rating-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.rating-value {
+  background: var(--netflix-red);
+  color: white;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+.movie-genres {
+  font-size: 1.1rem;
+}
+
+.movie-genres strong {
+  color: var(--text-primary);
+}
+
+.movie-plot {
+  background: var(--bg-card);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--netflix-red);
+  border: 1px solid var(--border-color);
+}
+
+.movie-plot h3 {
+  margin-bottom: var(--spacing-md);
+  color: var(--text-primary);
+  font-size: 1.3rem;
+}
+
+.movie-plot p {
+  line-height: 1.6;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+}
+
+.movie-cast {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.cast-item {
+  display: flex;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.cast-item:last-child {
+  border-bottom: none;
+}
+
+.cast-item strong {
+  min-width: 80px;
+  color: var(--text-primary);
+}
+
+.movie-additional-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-sm);
+  background: var(--bg-secondary);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.info-item strong {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+/* Loading and error states */
+.movie-details-loading,
+.movie-details-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  text-align: center;
+  gap: var(--spacing-md);
+}
+
+.movie-details-error {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xxl);
+}
+
+.movie-details-error h3 {
+  color: var(--error-color);
+  font-size: 1.5rem;
+}
+
+.movie-details-error p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .movie-details-content {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl);
+  }
+  
+  .movie-poster-section {
+    position: static;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  
+  .movie-title-large {
+    font-size: 2rem;
+  }
+  
+  .movie-meta {
+    gap: var(--spacing-sm);
+  }
+  
+  .rating-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+  }
+  
+  .movie-additional-info {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .movie-details-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-sm);
+  }
+  
+  .back-btn,
+  .favorite-btn-large {
+    justify-content: center;
+  }
+  
+  .movie-title-large {
+    font-size: 1.5rem;
+  }
+  
+  .movie-meta {
+    justify-content: center;
+  }
+  
+  .movie-rating {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  
+  .cast-item {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+  
+  .cast-item strong {
+    min-width: auto;
+  }
+} 
